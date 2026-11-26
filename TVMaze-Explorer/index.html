@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11131b">
+    <meta name="description" content="Explore TV shows, episodes, cast and today's schedule with live data from TVMaze.">
+    <title>Screen Atlas — TVMaze Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" data-view="discover" aria-label="Screen Atlas home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 5.5h18A2.5 2.5 0 0 1 27.5 8v16a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 24V8A2.5 2.5 0 0 1 7 5.5Z"/><path d="m13 11 8 5-8 5z"/></svg>
+          </span>
+          <span class="brand-copy"><strong>screen atlas</strong><small>TV UNIVERSE EXPLORER</small></span>
+        </a>
+
+        <div class="side-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-view="discover">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Discover</span>
+          </button>
+          <button class="nav-link" type="button" data-view="schedule">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9.5h17M8 13h3M8 16h6"/></svg>
+            <span>TV schedule</span>
+          </button>
+          <button class="nav-link" type="button" data-view="recommendations">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3Z"/></svg>
+            <span>For you</span>
+          </button>
+          <button class="nav-link" type="button" data-view="profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.2-5.3 7-5.3s6.3 1.9 7 5.3"/></svg>
+            <span>My profile</span>
+          </button>
+          <button class="nav-link" type="button" data-view="stats">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12M10 20V5M16 20v-9M22 20V8"/></svg>
+            <span>My stats</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✦</span>
+          <p>One API. A whole universe of stories.</p>
+          <span>YOUR NEXT WATCH STARTS HERE</span>
+        </div>
+
+        <div class="sidebar-bottom">
+          <span class="live-dot"></span>
+          <span>Connected to TVMaze</span>
+          <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer" aria-label="TVMaze API documentation">API docs ↗</a>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <div class="breadcrumb"><span>EXPLORE</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">DISCOVER</strong></div>
+          <form class="search-form" id="search-form" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <label class="sr-only" for="search-input">Search TV shows</label>
+            <input id="search-input" type="search" placeholder="Find a show, a world, a story..." autocomplete="off">
+            <kbd>ENTER</kbd>
+          </form>
+          <a class="topbar-source" href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">DATA BY <strong>TVMAZE</strong><span>↗</span></a>
+        </header>
+
+        <div class="page-content">
+          <section class="view" id="discover-view" aria-labelledby="hero-title">
+            <div class="hero">
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CURIOSITY GOES A LONG WAY</div>
+                <h1 id="hero-title">Find your next<br><em>favorite story.</em></h1>
+                <p>Thousands of shows, unforgettable characters, and the details behind every episode. All in one place.</p>
+                <div class="hero-actions">
+                  <button class="button button-light" id="explore-button" type="button">Explore the collection <span>↘</span></button>
+                  <span class="hero-api"><span class="live-dot"></span> LIVE TVMAZE DATA</span>
+                </div>
+              </div>
+              <div class="hero-art" id="hero-art" aria-hidden="true">
+                <div class="hero-art-glow"></div>
+                <div class="hero-poster poster-back"></div>
+                <div class="hero-poster poster-front"><span class="poster-caption">A WORLD<br>OF STORIES</span></div>
+                <div class="hero-orbit-label"><span>✦</span> YOUR NEXT OBSESSION</div>
+              </div>
+              <div class="hero-index"><strong>01</strong><span>—</span><span>DISCOVER</span></div>
+            </div>
+
+            <div class="stats-row" aria-label="Collection highlights">
+              <div class="stat-block"><span class="stat-icon">◈</span><div><strong id="loaded-count">—</strong><span>SHOWS IN THIS PAGE</span></div></div>
+              <div class="stat-block"><span class="stat-icon">✳</span><div><strong id="genre-count">—</strong><span>GENRES TO EXPLORE</span></div></div>
+              <div class="stat-block"><span class="stat-icon">★</span><div><strong id="top-rated">—</strong><span>TOP RATED DISCOVERY</span></div></div>
+              <div class="stats-aside">A living catalogue, refreshed straight from the source.</div>
+            </div>
+
+            <section class="collection-section" aria-labelledby="collection-title">
+              <div class="section-heading">
+                <div><div class="eyebrow small-eyebrow">PICK A DIRECTION</div><h2 id="collection-title">The collection<span class="heading-period">.</span></h2></div>
+                <label class="sort-control">SORT BY
+                  <select id="sort-select" aria-label="Sort shows">
+                    <option value="rating">Top rated</option>
+                    <option value="name">Name A–Z</option>
+                    <option value="recent">Newest premiere</option>
+                  </select>
+                </label>
+              </div>
+              <div class="filter-row">
+                <div class="genre-filters" id="genre-filters" aria-label="Filter by genre">
+                  <button class="genre-chip selected" type="button" data-genre="all">Everything</button>
+                </div>
+                <div class="results-label" id="results-label" aria-live="polite">Loading the TVMaze catalogue…</div>
+              </div>
+              <div class="show-grid" id="show-grid" aria-live="polite">
+                <div class="loading-card"><span class="loading-pulse"></span><span>Fetching stories from TVMaze…</span></div>
+              </div>
+              <div class="catalog-actions">
+                <button class="button button-outline" id="show-more-button" type="button" hidden>Show more titles <span>＋</span></button>
+                <button class="text-button" id="load-page-button" type="button" hidden>Load the next TVMaze page <span>→</span></button>
+              </div>
+              <div class="source-note">Show and episode information provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVMaze</a>. Search and browse results may vary as the catalogue updates.</div>
+            </section>
+          </section>
+
+          <section class="view schedule-view" id="schedule-view" aria-labelledby="schedule-title" hidden>
+            <div class="subpage-heading">
+              <div class="eyebrow"><span class="eyebrow-line"></span> WHAT'S ON</div>
+              <h1 id="schedule-title">The daily <em>line-up.</em></h1>
+              <p>See what's airing on a date of your choice. Pick a region to explore its broadcast schedule.</p>
+            </div>
+            <form class="schedule-controls" id="schedule-form">
+              <label>DATE<input id="schedule-date" type="date" required></label>
+              <label>COUNTRY
+                <select id="schedule-country">
+                  <option value="US">United States</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="CA">Canada</option>
+                  <option value="AU">Australia</option>
+                  <option value="DE">Germany</option>
+                </select>
+              </label>
+              <button class="button button-accent" type="submit">Find episodes <span>→</span></button>
+            </form>
+            <div class="schedule-summary" id="schedule-summary" aria-live="polite">Choose a date and country to see the schedule.</div>
+            <div class="schedule-list" id="schedule-list"></div>
+          </section>
+
+          <section class="view detail-view" id="show-view" aria-label="Show details" hidden>
+            <button class="back-button" id="back-button" type="button"><span>←</span> BACK TO DISCOVER</button>
+            <div class="detail-content" id="detail-content"></div>
+          </section>
+
+          <section class="view recommendations-view" id="recommendations-view" aria-labelledby="recommendations-title" hidden>
+            <div class="subpage-heading">
+              <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE MORE YOU</div>
+              <h1 id="recommendations-title">Picked for <em id="recommendation-name">you.</em></h1>
+              <p id="recommendation-note">Your watchlist, your rules. Tell us what you love and we’ll find a few new worlds to explore.</p>
+            </div>
+            <div class="recommendation-toolbar">
+              <span class="personalized-label"><span>✦</span> PERSONALIZED FROM YOUR PROFILE</span>
+              <button class="text-button" type="button" data-view="profile">Edit your taste profile ↗</button>
+            </div>
+            <div class="show-grid" id="recommendation-grid"></div>
+          </section>
+
+          <section class="view profile-view" id="profile-view" aria-labelledby="profile-title" hidden>
+            <div class="subpage-heading">
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR TASTE, YOUR CALL</div>
+              <h1 id="profile-title">Make it <em>personal.</em></h1>
+              <p>A few quick answers help Screen Atlas tune its picks to you. Your profile stays in this browser.</p>
+            </div>
+            <form class="profile-form" id="profile-form">
+              <div class="profile-form-grid">
+                <label class="profile-field">What should we call you?
+                  <input id="profile-name" type="text" maxlength="40" placeholder="Your name or nickname">
+                </label>
+                <label class="profile-field">What language do you usually watch in?
+                  <select id="profile-language">
+                    <option value="any">Surprise me</option>
+                    <option value="English">English</option>
+                    <option value="Spanish">Spanish</option>
+                    <option value="French">French</option>
+                    <option value="German">German</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Korean">Korean</option>
+                    <option value="Italian">Italian</option>
+                    <option value="Portuguese">Portuguese</option>
+                  </select>
+                </label>
+                <label class="profile-field">How much time do you like to give an episode?
+                  <select id="profile-runtime">
+                    <option value="any">Any length</option>
+                    <option value="short">Quick watch · up to 30 min</option>
+                    <option value="medium">A little longer · 31–60 min</option>
+                    <option value="long">Settle in · over 60 min</option>
+                  </select>
+                </label>
+                <label class="profile-field">Your age range <span class="optional-label">OPTIONAL</span>
+                  <select id="profile-age-range">
+                    <option value="">Prefer not to say</option>
+                    <option value="Under 13">Under 13</option>
+                    <option value="13–17">13–17</option>
+                    <option value="18–24">18–24</option>
+                    <option value="25–34">25–34</option>
+                    <option value="35–44">35–44</option>
+                    <option value="45+">45+</option>
+                  </select>
+                </label>
+              </div>
+              <fieldset class="profile-genre-field">
+                <legend>Which kinds of stories keep you hooked? <span>Pick a few</span></legend>
+                <div class="profile-genres" id="profile-genre-choices">
+                  <span class="muted-copy">Loading genres from TVMaze…</span>
+                </div>
+              </fieldset>
+              <div class="profile-form-footer">
+                <p>Age range is optional and used only for your own profile summary. TVMaze doesn’t provide age ratings for each show.</p>
+                <button class="button button-accent" type="submit">Save my profile <span>→</span></button>
+              </div>
+            </form>
+          </section>
+
+          <section class="view stats-view" id="stats-view" aria-labelledby="stats-title" hidden>
+            <div class="subpage-heading">
+              <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL DASHBOARD</div>
+              <h1 id="stats-title">Your story <em>so far.</em></h1>
+              <p id="stats-greeting">Every session adds a little more to your Screen Atlas.</p>
+            </div>
+            <div class="personal-stats-grid" id="personal-stats-grid"></div>
+            <div class="stats-panels">
+              <section class="stats-panel">
+                <div class="stats-panel-heading"><div><span class="eyebrow small-eyebrow">YOUR TIME, YOUR TASTE</span><h2>Genres on repeat</h2></div><span class="panel-unit">MINUTES</span></div>
+                <div class="bar-list" id="genre-stats"></div>
+              </section>
+              <section class="stats-panel">
+                <div class="stats-panel-heading"><div><span class="eyebrow small-eyebrow">FAMILIAR FACES</span><h2>Cast you return to</h2></div><span class="panel-unit">SESSIONS</span></div>
+                <div class="bar-list" id="actor-stats"></div>
+              </section>
+            </div>
+            <section class="stats-panel quiz-stats-panel">
+              <div class="stats-panel-heading"><div><span class="eyebrow small-eyebrow">A CURIOUS MIND</span><h2>Knowledge check-ins</h2></div><span class="panel-unit">QUIZ HISTORY</span></div>
+              <div class="quiz-stat-summary" id="quiz-stat-summary"></div>
+              <div class="quiz-history" id="quiz-history"></div>
+            </section>
+            <section class="stats-panel watch-history-panel">
+              <div class="stats-panel-heading"><div><span class="eyebrow small-eyebrow">LITTLE MOMENTS ADD UP</span><h2>Recent sessions</h2></div><span class="panel-unit">LOCAL HISTORY</span></div>
+              <div class="watch-history" id="watch-history"></div>
+              <p class="age-rating-note">Your age range comes from your optional profile; TVMaze does not provide content age ratings. Watch minutes are measured by the in-app timer, not by a streaming provider.</p>
+            </section>
+          </section>
+        </div>
+
+        <footer class="page-footer"><span>MADE FOR THE CURIOUS</span><span>SCREEN ATLAS <b>·</b> POWERED BY <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVMAZE</a></span></footer>
+      </main>
+    </div>
+    <aside class="watch-widget" id="watch-widget" aria-live="polite" hidden>
+      <div class="watch-widget-heading"><span class="live-dot"></span><span>WATCH SESSION</span><button type="button" class="icon-button" data-action="pause-watch" id="pause-watch-button" aria-label="Pause watch timer">Ⅱ</button></div>
+      <strong id="watch-show-name"></strong>
+      <time id="watch-elapsed">00:00:00</time>
+      <details class="watch-review" id="watch-review" hidden>
+        <summary id="watch-review-summary">Quiz takeaways</summary>
+        <ol id="watch-review-list"></ol>
+      </details>
+      <div class="watch-widget-actions">
+        <button type="button" class="watch-pause-button" data-action="pause-watch" id="watch-pause-label">Pause</button>
+        <button type="button" class="watch-finish-button" data-action="finish-watch">Finish &amp; save</button>
+      </div>
+    </aside>
+    <dialog class="quiz-dialog" id="quiz-dialog" aria-labelledby="quiz-title">
+      <div class="quiz-dialog-header">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-line"></span> BEFORE THE CREDITS ROLL</span>
+          <h2 id="quiz-title">Three quick questions.</h2>
+        </div>
+        <button class="icon-button quiz-close" type="button" data-action="close-quiz" aria-label="Close quiz">×</button>
+      </div>
+      <p class="quiz-intro">Answer all three to unlock your watch session. It’s okay if you miss one — you’ll see your score after.</p>
+      <div class="quiz-show-chip" id="quiz-show-name"></div>
+      <form id="quiz-form">
+        <div class="quiz-questions" id="quiz-questions"></div>
+        <p class="quiz-error" id="quiz-error" aria-live="polite"></p>
+        <div class="quiz-dialog-actions">
+          <button class="text-button" type="button" data-action="close-quiz">Maybe later</button>
+          <button class="button button-accent" type="submit">Answer &amp; start session <span>→</span></button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
