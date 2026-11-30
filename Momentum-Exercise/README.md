@@ -9,7 +9,7 @@ It includes a clock and greeting, a nature-photo background, a Pomodoro timer, l
 ## Data collection
 
 - The headlines panel requests the Google News RSS feed at `https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de`. It does not use a private API key.
-- The default nature photo is bundled from [Unsplash](https://images.unsplash.com/photo-1501785888041-af3ef285b470). The user may replace it by dropping a local JPG, PNG, or WEBP image onto the page.
+- The default nature photo is a [photograph by Joel Vodell on Unsplash](https://unsplash.com/photos/2-person-on-boat-at-lake-during-daytime-TApAkERW5pQ), used under the [Unsplash License](https://unsplash.com/license). The user may replace it by dropping a local JPG, PNG, or WEBP image onto the page.
 - Mindful quotes are bundled in the extension's JavaScript and selected using the local calendar date; no quote service is contacted.
 - The extension does not send the user's name, to-do list, or custom background to a server.
 
@@ -44,6 +44,6 @@ The project practices structuring a Manifest V3 extension, handling browser stor
 - Timers run per tab. Chrome may delay timer updates in a background tab, and closing the tab stops its timers.
 - The page does not detect playback in another service or synchronize personal data across devices.
 - **AI assistance:** Copilot in VS Code was used to help create and revise the extension and documentation.
-- **External sources/assets:** Google News RSS provides headlines; the bundled photo is from [Unsplash](https://unsplash.com/license). Ambient music is generated locally using the Web Audio API. No external audio files or third-party code snippets are required.
+- **External sources/assets:** Google News RSS provides headlines; the bundled photo is by [Joel Vodell on Unsplash](https://unsplash.com/photos/2-person-on-boat-at-lake-during-daytime-TApAkERW5pQ) under the [Unsplash License](https://unsplash.com/license). Ambient music is generated locally using the Web Audio API. No external audio files or third-party code snippets are required.
 
 The original extension code is licensed under the repository's [MIT License](../LICENSE). The bundled photo and news content remain subject to their source terms.

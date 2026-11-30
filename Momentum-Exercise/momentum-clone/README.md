@@ -31,7 +31,7 @@ After changing the code or manifest, click the reload icon on the extension card
 | `images/nature-background.jpg` | Bundled nature photograph |
 | `icons/` | Extension icons |
 
-The bundled photo comes from [Unsplash](https://images.unsplash.com/photo-1501785888041-af3ef285b470) under the [Unsplash License](https://unsplash.com/license). The extension requests access to `news.google.com` only to read the RSS headlines. Tasks, name, and background stay in local browser storage.
+The bundled photo is by [Joel Vodell on Unsplash](https://unsplash.com/photos/2-person-on-boat-at-lake-during-daytime-TApAkERW5pQ) under the [Unsplash License](https://unsplash.com/license). The extension requests access to `news.google.com` only to read the RSS headlines. Tasks, name, and background stay in local browser storage.
 
 ## Known limitations
 
