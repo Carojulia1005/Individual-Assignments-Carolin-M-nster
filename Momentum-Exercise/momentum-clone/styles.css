@@ -100,49 +100,30 @@ body {
 }
 .line-input:focus { border-bottom-color: #fff; }
 
-/* ---------- Daily focus (Feature 3) ---------- */
-.focus { margin-top: 3rem; }
-
-.focus-label {
-  margin: 0 0 0.6rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  opacity: 0.9;
+/* ---------- Daily mindful quote (Feature 7) ---------- */
+.mindful-quote {
+  max-width: min(42rem, 82vw);
+  margin: 2rem 0 0;
+  padding: 0;
+  text-shadow: inherit;
 }
 
-.focus-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.8rem;
-  font-size: clamp(1.3rem, 3vw, 2rem);
-}
-
-.focus-row input[type="checkbox"] {
-  width: 22px;
-  height: 22px;
+.mindful-quote blockquote {
   margin: 0;
-  accent-color: #5cb85c;
-  cursor: pointer;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.015em;
 }
 
-.focus-text { cursor: pointer; }
-.focus-text.done { text-decoration: line-through; opacity: 0.7; }
-
-.icon-btn {
-  font-size: 1.4em;
-  line-height: 1;
-  color: #fff;
-  background: none;
-  border: none;
-  cursor: pointer;
-  opacity: 0.4;
-  transition: opacity 0.2s;
+.quote-caption {
+  margin-top: 0.65rem;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
-.focus-row:hover .icon-btn, .icon-btn:focus-visible { opacity: 0.9; }
-
-.focus-message { margin: 0.6rem 0 0; font-size: 1.1rem; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -172,7 +153,7 @@ body {
   backdrop-filter: blur(10px);
 }
 
-/* ---------- Focus timer (Feature 4) ---------- */
+/* ---------- Pomodoro timer (Feature 3) ---------- */
 .timer {
   position: fixed;
   right: 20px;
@@ -241,9 +222,246 @@ body {
   border-radius: 999px;
 }
 
+/* ---------- News, tasks and meditation panels ---------- */
+.glass-panel {
+  position: fixed;
+  z-index: 1;
+  padding: 16px;
+  color: #fff;
+  text-shadow: inherit;
+  background: rgba(15, 31, 39, 0.46);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+  scrollbar-color: rgba(255, 255, 255, 0.32) transparent;
+  scrollbar-width: thin;
+}
+.glass-panel::-webkit-scrollbar { width: 6px; height: 6px; }
+.glass-panel::-webkit-scrollbar-track { background: transparent; }
+.glass-panel::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+}
+
+.news-panel, .todo-panel {
+  top: 20px;
+  width: min(320px, calc(50vw - 32px));
+  max-height: 42vh;
+  overflow: auto;
+}
+.news-panel { left: 20px; }
+.todo-panel { right: 20px; }
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.panel-heading h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+.panel-kicker {
+  margin: 0 0 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  opacity: 0.72;
+}
+.panel-status {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+
+.icon-button, .todo-remove {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: #fff;
+  font: inherit;
+  font-size: 1.25rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.icon-button:hover, .todo-remove:hover { background: rgba(255, 255, 255, 0.24); }
+.icon-button:disabled { opacity: 0.55; cursor: wait; }
+
+.news-list, .todo-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.news-list li {
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.news-link {
+  display: block;
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 550;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.news-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.news-source {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  opacity: 0.68;
+}
+
+.todo-count {
+  font-size: 0.72rem;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.todo-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.todo-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 10px;
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  text-shadow: inherit;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  outline: none;
+}
+.todo-form input::placeholder { color: rgba(255, 255, 255, 0.66); }
+.todo-form input:focus { border-color: rgba(255, 255, 255, 0.72); }
+.add-todo { border-radius: 10px; }
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.todo-item input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #9fe3b0;
+  cursor: pointer;
+}
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+}
+.todo-item.is-done .todo-text { text-decoration: line-through; opacity: 0.62; }
+.todo-remove {
+  width: 26px;
+  height: 26px;
+  font-size: 1.1rem;
+  opacity: 0.58;
+}
+.todo-item:hover .todo-remove, .todo-remove:focus-visible { opacity: 1; }
+
+.meditation-panel {
+  left: 20px;
+  bottom: 68px;
+  width: 270px;
+}
+.meditation-display {
+  margin: 8px 0;
+  font-size: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.meditation-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.duration-select {
+  min-height: 34px;
+  padding: 4px 8px;
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+.duration-select option { color: #1d2733; }
+.duration-select:disabled { opacity: 0.65; }
+.music-button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 0.82rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Narrow windows ---------- */
-@media (max-width: 520px) {
-  .timer { right: 12px; bottom: 12px; min-width: 0; padding: 10px 14px; }
+@media (max-width: 850px) {
+  body { overflow: auto; }
+  .center { padding: 190px 16px 250px; }
+  .news-panel, .todo-panel {
+    top: 12px;
+    width: calc(50vw - 20px);
+    max-height: 27vh;
+    padding: 12px;
+  }
+  .news-panel { left: 12px; }
+  .todo-panel { right: 12px; }
+  .meditation-panel {
+    left: 12px;
+    bottom: 60px;
+    width: calc(50vw - 20px);
+    padding: 12px;
+  }
+  .timer {
+    right: 12px;
+    bottom: 12px;
+    width: calc(50vw - 20px);
+    min-width: 0;
+    padding: 10px 14px;
+  }
   .timer-display { font-size: 2rem; }
   .reset-bg { left: 12px; bottom: 12px; }
+}
+
+@media (max-width: 520px) {
+  .center { padding-top: 180px; }
+  .clock { font-size: clamp(3.2rem, 17vw, 5rem); }
+  .greeting { font-size: clamp(1.25rem, 6vw, 1.8rem); }
+  .panel-heading h2 { font-size: 0.92rem; }
+  .panel-kicker { font-size: 0.56rem; }
+  .news-link, .todo-text { font-size: 0.75rem; }
+  .news-list li { padding: 6px 0; }
+  .meditation-controls { flex-wrap: wrap; }
+  .meditation-display { font-size: 1.7rem; }
+  .meditation-panel .btn, .duration-select { padding-right: 8px; padding-left: 8px; }
+  .reset-bg { bottom: 12px; }
 }

@@ -11,6 +11,33 @@
   <div id="background" class="background"></div>
   <div class="overlay"></div>
 
+  <aside class="glass-panel news-panel" aria-labelledby="news-heading">
+    <header class="panel-heading">
+      <div>
+        <p class="panel-kicker">DAILY BRIEFING</p>
+        <h2 id="news-heading">Top stories · Germany</h2>
+      </div>
+      <button id="news-refresh" class="icon-button" type="button" aria-label="Refresh headlines" title="Refresh headlines">↻</button>
+    </header>
+    <p id="news-status" class="panel-status" role="status">Loading headlines…</p>
+    <ol id="news-list" class="news-list"></ol>
+  </aside>
+
+  <aside class="glass-panel todo-panel" aria-labelledby="todo-heading">
+    <header class="panel-heading">
+      <div>
+        <p class="panel-kicker">SMALL STEPS</p>
+        <h2 id="todo-heading">To-do list <span id="todo-count" class="todo-count"></span></h2>
+      </div>
+    </header>
+    <form id="todo-form" class="todo-form">
+      <input id="todo-input" type="text" maxlength="100" placeholder="Add a task…" aria-label="New task" autocomplete="off">
+      <button class="icon-button add-todo" type="submit" aria-label="Add task" title="Add task">+</button>
+    </form>
+    <p id="todo-empty" class="panel-status">Nothing on your list yet. Add one small step.</p>
+    <ul id="todo-list" class="todo-list"></ul>
+  </aside>
+
   <main class="center">
     <!-- Feature 1: clock + greeting -->
     <div id="clock" class="clock">--:--</div>
@@ -24,29 +51,40 @@
       <input id="name-input" class="line-input" type="text" maxlength="40" autocomplete="off">
     </form>
 
-    <!-- Feature 3: daily focus -->
-    <section id="focus" class="focus" hidden>
-      <form id="focus-form">
-        <label for="focus-input" class="prompt">What is your main focus for today?</label>
-        <input id="focus-input" class="line-input" type="text" maxlength="120" autocomplete="off">
-      </form>
+    <figure class="mindful-quote" aria-label="Mindful quote">
+      <blockquote id="mindful-quote-text" aria-live="polite"></blockquote>
+      <figcaption class="quote-caption">A moment to pause</figcaption>
+    </figure>
 
-      <div id="focus-display" hidden>
-        <p class="focus-label">TODAY</p>
-        <div class="focus-row">
-          <input id="focus-done" type="checkbox" aria-label="Mark focus as done">
-          <span id="focus-text" class="focus-text" title="Click to edit"></span>
-          <button id="focus-delete" class="icon-btn" type="button" aria-label="Delete focus" title="Delete focus">&times;</button>
-        </div>
-        <p id="focus-message" class="focus-message" hidden>Nice work!</p>
-      </div>
-    </section>
   </main>
+
+  <aside id="meditation-panel" class="glass-panel meditation-panel" aria-labelledby="meditation-heading">
+    <header class="panel-heading">
+      <div>
+        <p class="panel-kicker">MINDFUL MOMENT</p>
+        <h2 id="meditation-heading">Meditation</h2>
+      </div>
+    </header>
+    <div id="meditation-display" class="meditation-display" aria-live="polite">05:00</div>
+    <div class="meditation-controls">
+      <label class="sr-only" for="meditation-duration">Session length</label>
+      <select id="meditation-duration" class="duration-select">
+        <option value="5">5 min</option>
+        <option value="10">10 min</option>
+        <option value="15">15 min</option>
+        <option value="20">20 min</option>
+      </select>
+      <button id="meditation-start" class="btn btn-primary" type="button">Start</button>
+      <button id="meditation-reset" class="btn" type="button">Reset</button>
+    </div>
+    <button id="meditation-music" class="btn music-button" type="button">♫ Play ambient music</button>
+    <p id="music-status" class="sr-only" role="status" aria-live="polite"></p>
+  </aside>
 
   <!-- Feature 2: reset background -->
   <button id="reset-bg" class="btn reset-bg" type="button">Reset background</button>
 
-  <!-- Feature 4: focus timer -->
+  <!-- Feature 3: Pomodoro timer -->
   <aside id="timer" class="timer">
     <div id="timer-mode" class="timer-mode">Focus</div>
     <div id="timer-display" class="timer-display">25:00</div>
